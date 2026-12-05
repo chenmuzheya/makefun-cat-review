@@ -1,22 +1,35 @@
-"""One-star review, written by the cat.
+"""Entry program for the make.fun bounty "One-Star Review, Written by the Cat".
 
-Writes the entry line for the make.fun bounty
-"One-Star Review, Written by the Cat" to /output/entry.txt.
+Writes the cat's one-star review line to /output/entry.txt and verifies
+the written bytes match the line exactly.
 """
 
-import os
+LINE = (
+    "One star. He works from home now and keeps moving me off the warm "
+    "laptop to take calls. The audacity. Would not purr again."
+)
 
-LINE = "One star. He works from home now and keeps moving me off the warm laptop to take calls. The audacity. Would not purr again."
+OUTPUT_PATH = "/output/entry.txt"
 
-if len(LINE.split()) > 30:
-    raise ValueError(f"entry is {len(LINE.split())} words, over the 30-word limit")
+MAX_WORDS = 30
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
 
-# Verify the written file byte-for-byte.
-with open("/output/entry.txt", "rb") as f:
-    written = f.read()
-if written != LINE.encode("utf-8"):
-    raise ValueError("entry.txt does not match the expected line byte-for-byte")
+def main() -> None:
+    words = LINE.split()
+    if len(words) > MAX_WORDS:
+        raise ValueError(
+            f"Line has {len(words)} words, over the {MAX_WORDS}-word limit."
+        )
+
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+    # Byte-for-byte verification read-back.
+    with open(OUTPUT_PATH, "rb") as f:
+        written = f.read()
+    if written != LINE.encode("utf-8"):
+        raise ValueError("Verification failed: /output/entry.txt does not match LINE.")
+
+
+if __name__ == "__main__":
+    main()
